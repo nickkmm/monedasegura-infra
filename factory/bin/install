@@ -61,29 +61,29 @@ def die(msg):
 
 
 def run(cmd, cwd, check=True):
-    res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and res.returncode != 0:
         die(f"`{' '.join(cmd)}` failed in {cwd}: {(res.stderr or res.stdout).strip()}")
     return res
 
 
 def agents_section(profile):
-    shared = (FACTORY / "agents-section.md").read_text().rstrip("\n")
+    shared = (FACTORY / "agents-section.md").read_text(encoding="utf-8").rstrip("\n")
     extra = profile / "agents-section.md"
     if extra.exists():
-        shared = shared.replace(END, "\n" + extra.read_text().strip("\n") + "\n" + END)
+        shared = shared.replace(END, "\n" + extra.read_text(encoding="utf-8").strip("\n") + "\n" + END)
     return shared + "\n"
 
 
 def write_agents_md(path, section, update):
-    text = path.read_text() if path.exists() else "# AGENTS.md\n"
+    text = path.read_text(encoding="utf-8") if path.exists() else "# AGENTS.md\n"
     if START in text:
         if not update:
             die(f"{path.name} already has a factory section; use --update")
         text = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", section, text, flags=re.S)
     else:
         text = text.rstrip("\n") + "\n\n" + section
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
 
 
 def main(argv):
@@ -136,10 +136,10 @@ def main(argv):
             skills.symlink_to("../.agents/skills")
 
         gitignore = wt / ".gitignore"
-        lines = gitignore.read_text().splitlines() if gitignore.exists() else []
+        lines = gitignore.read_text(encoding="utf-8").splitlines() if gitignore.exists() else []
         missing = [i for i in IGNORES if i not in lines]
         if missing:
-            with gitignore.open("a") as f:
+            with gitignore.open("a", encoding="utf-8") as f:
                 f.write("\n# Software factory: runtime state and job worktrees (local only)\n" + "\n".join(missing) + "\n")
 
         write_agents_md(wt / "AGENTS.md", agents_section(profile), update)
@@ -168,7 +168,7 @@ def main(argv):
                 "- Claude Code agents in `.claude/agents/`; Antigravity agents in `.agents/agents/` (generated).\n"
                 "- Each person's factory only builds the issues assigned to them; a person always merges.\n")
         if template.exists():
-            body += "\n---\n\n" + template.read_text()
+            body += "\n---\n\n" + template.read_text(encoding="utf-8")
         pr = run([GH, "pr", "create", "-R", slug, "--base", BASE, "--head", BRANCH,
                   "--title", f"{verb} the software factory", "--body", body], wt).stdout.strip()
     finally:
