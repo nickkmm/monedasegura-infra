@@ -147,7 +147,7 @@ def main(argv):
         run(["python3", "factory/bin/sync-agents", "--check"], wt)
         if "--skip-checks" not in flags:
             print(f"install: running {name}'s checks (this can take a few minutes)...")
-            res = run(["bash", "factory/checks.sh"], wt, check=False)
+            res = run([shutil.which("bash") or "bash", "factory/checks.sh"], wt, check=False)
             if res.returncode != 0:
                 tail = "\n".join((res.stdout + res.stderr).rstrip().splitlines()[-40:])
                 die(f"{name}'s checks fail with the factory installed; no PR opened.\n\n{tail}")
