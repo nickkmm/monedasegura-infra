@@ -933,7 +933,7 @@ components:
       properties:
         id: { type: string, format: uuid }
         customerId: { type: string, format: uuid }
-        deviceId: { type: string, format: uuid }
+        deviceId: { type: [string, 'null'], format: uuid, description: 'Null only for `SEED_DATASET` transactions: the Sparkov seed has no device data (model.md §2).' }
         type: { $ref: '#/components/schemas/TransactionType' }
         category: { type: string }
         amount: { type: integer, description: COP }
