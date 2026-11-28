@@ -21,7 +21,7 @@ erDiagram
     customer        ||--o{ session_event   : "generates"
     device          ||--o{ session_event   : "originates"
     customer        ||--o{ transaction     : "makes"
-    device          ||--o{ transaction     : "is used in"
+    device          |o--o{ transaction     : "is used in"
 
     transaction     ||--o{ decision        : "is evaluated in"
     model_version   |o--o{ decision        : "scores"
@@ -147,6 +147,7 @@ erDiagram
         jsonb backtest_json
         timestamptz created_at
         timestamptz approved_at
+        text rejection_reason
     }
     decision_rule_hit {
         uuid id PK
@@ -218,7 +219,7 @@ Classic RBAC: a user has roles and a role has permissions. Code **never checks a
 | | `occurred_at` | timestamptz | index (`customer_id`, `occurred_at`) |
 | `transaction` | `id` | uuid | PK |
 | | `customer_id` | uuid | FK → `customer.id` |
-| | `device_id` | uuid | FK → `device.id`; index (`device_id`, `occurred_at`) and (`customer_id`, `device_id`), for `customers_on_device` and `is_new_device` |
+| | `device_id` | uuid | FK → `device.id`; **null only when `source = SEED_DATASET`** (Sparkov has no device or session data, `docs/data.md`), enforced with CHECK (`device_id IS NOT NULL OR source = 'SEED_DATASET'`). For those rows `is_new_device`, `device_age_days` and `customers_on_device` take their defaults (`docs/features.md`). Index (`device_id`, `occurred_at`) and (`customer_id`, `device_id`), for `customers_on_device` and `is_new_device` |
 | | `type` | varchar(20) | `DEBIT`, `CREDIT`, `TRANSFER`, `BALANCE_QUERY` |
 | | `category` | varchar(30) | merchant category (Sparkov's: `shopping_net`, `grocery_pos`, `gas_transport`…); strong feature |
 | | `amount` | numeric(14,2) | |
@@ -251,7 +252,7 @@ The customer–device relationship has no table of its own: it is derived from `
 | | `version` | varchar(20) | `v1`, `v2`… |
 | | `trigger` | varchar(20) | `SCHEDULED` (daily job) or `MANUAL` ("Retrain now" button) |
 | | `algorithm` | varchar(30) | `LIGHTGBM` |
-| | `metrics_json` | jsonb | PR-AUC, precision, recall and `featureImportance` (gain share per feature in `docs/features.md`, sums to 1) |
+| | `metrics_json` | jsonb | the training metrics returned by the `scoring-service` (`Metrics` in `docs/api/scoring-api.yaml`: PR-AUC, precision, recall and `featureImportance`, the gain share per feature in `docs/features.md`, summing to 1) plus `qualityGate`, the result of the quality gate (§8) with the shape of `ModelVersion.qualityGate` in `docs/api/decision-api.yaml`: `passed` and one entry per check (`MIN_NEW_LABELS`, `PR_AUC_NOT_WORSE`, `RECALL_NOT_WORSE`) with its own `passed` and a `detail` holding the compared values |
 | | `artifact_uri` | varchar(200) | unique; where the model file lives, e.g. `s3://models/v3/model.txt`. Files are immutable: a version is never overwritten |
 | | `artifact_sha256` | char(64) | SHA-256 of the model file; the `scoring-service` checks it before serving the file |
 | | `status` | varchar(20) | `CANDIDATE`, `ACTIVE`, `RETIRED`; exactly one `ACTIVE`. Activated automatically only if it passes the quality gate (§8); otherwise it stays `CANDIDATE` and a `DATA_SCIENTIST` may activate it manually |
@@ -276,6 +277,7 @@ The customer–device relationship has no table of its own: it is derived from `
 | | `backtest_json` | jsonb | TP, FP, FN, TN against labeled cases |
 | | `created_at` | timestamptz | |
 | | `approved_at` | timestamptz | |
+| | `rejection_reason` | text | nullable; the reason given when a `PENDING_APPROVAL` version is rejected back to `DRAFT` (§6); null otherwise, and cleared when the version is submitted again |
 | `decision_rule_hit` | `id` | uuid | PK |
 | | `decision_id` | uuid | FK → `decision.id` |
 | | `rule_version_id` | uuid | FK → `rule_version.id` |
@@ -302,7 +304,7 @@ The customer–device relationship has no table of its own: it is derived from `
 | `customer` → `session_event` | 1:N | |
 | `device` → `session_event` | 1:N | |
 | `customer` → `transaction` | 1:N | |
-| `device` → `transaction` | 1:N | |
+| `device` → `transaction` | 0..1:N | a `SEED_DATASET` transaction has no device |
 | `transaction` → `decision` | 1:0..N | one original plus zero or more re-evaluations; `BALANCE_QUERY` produces no decision |
 | `model_version` → `decision` | 0..1:N | a degraded decision has no model |
 | `decision` – `rule_version` | N:N via `decision_rule_hit` | |
@@ -321,7 +323,7 @@ The customer–device relationship has no table of its own: it is derived from `
 | `CASE_RESOLVE` | take a case and label it |
 | `RULE_READ` | view rules and their versions |
 | `RULE_WRITE` | create and edit `DRAFT` versions, move them to `SHADOW`, run backtests |
-| `RULE_APPROVE` | promote a version to `ACTIVE` (never one's own) |
+| `RULE_APPROVE` | promote a version to `ACTIVE` (never one's own) or reject it back to `DRAFT` |
 | `MODEL_READ` | view model versions and metrics |
 | `MODEL_TRAIN` | launch retraining and activate a version |
 | `SIMULATOR_RUN` | fire synthetic transactions (`ADMIN` only: in a real bank an analyst never creates transactions) |
@@ -355,6 +357,8 @@ Two-step approval is not a role: it is a business rule (`approved_by_id <> creat
 
 ```
 DRAFT ──► SHADOW ──► PENDING_APPROVAL ──► ACTIVE ──► RETIRED
+  ▲                         │
+  └──────── rejected ───────┘
 ```
 
 | Step | Who (permission) | Condition to advance |
@@ -362,6 +366,7 @@ DRAFT ──► SHADOW ──► PENDING_APPROVAL ──► ACTIVE ──► RET
 | `DRAFT` → `SHADOW` | `RULE_WRITE` | the condition is valid |
 | `SHADOW` → `PENDING_APPROVAL` | `RULE_WRITE` | it **must** have run in shadow (has `decision_rule_hit` rows with `shadow = true`) **and** have a `backtest_json` |
 | `PENDING_APPROVAL` → `ACTIVE` | `RULE_APPROVE` | `approved_by_id <> created_by_id` |
+| `PENDING_APPROVAL` → `DRAFT` (rejected) | `RULE_APPROVE` | a reason is required; it is stored in `rejection_reason` for the author |
 | `ACTIVE` → `RETIRED` | automatic | another version of the same rule is activated (one `ACTIVE` per rule) |
 
 - **Shadow:** the version is evaluated against live traffic and what it would have done is recorded, without affecting the verdict.
@@ -383,6 +388,7 @@ DRAFT ──► SHADOW ──► PENDING_APPROVAL ──► ACTIVE ──► RET
   1. at least 50 new labeled cases since the last model;
   2. candidate PR-AUC ≥ active PR-AUC;
   3. candidate recall ≥ active recall − 0.02.
+- The gate's outcome (overall `passed` and each check with its compared values) is stored in the candidate's `metrics_json.qualityGate` (§2).
 - Pass: Spring calls `PUT /active-model`; the `scoring-service` downloads the file, checks its SHA-256, loads it into memory and only then swaps it for the previous one (no gap without a model). Candidate → `ACTIVE`, previous → `RETIRED`. Fail: it stays `CANDIDATE` and an alert shows on the dashboard; a `DATA_SCIENTIST` may activate it manually.
 - **Serving after a restart:** the `scoring-service` keeps the active model only in memory, so it starts with none (`/health` reports `activeModel: null`, `/score` answers `503` and decisions are `degraded`). When the `decision-service` sees that `activeModel` differs from the `ACTIVE` row, it calls `PUT /active-model` again. `/score` never touches the bucket.
 

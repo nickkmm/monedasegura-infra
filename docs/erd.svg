@@ -1,4 +1,4 @@
-<svg id="mer" viewBox="0 0 1440 1228" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
+<svg id="mer" viewBox="0 0 1440 1256" role="img" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">
 <title id="mer-t">MonedaSegura: entity-relationship diagram</title>
 <desc id="mer-d">Fifteen decision-service tables: RBAC access (app_user, role, permission, user_role, role_permission), customers and events (customer, device, session_event, transaction), decision and model (decision, model_version, decision_rule_hit), rules (rule, rule_version) and cases (fraud_case).</desc>
 <style>
@@ -9,7 +9,7 @@
 #mer .bd{font-size:10.5px;font-weight:700;fill:#fff;letter-spacing:.04em}
 #mer .ca{font-size:13px;font-weight:700;fill:#556074}
 </style>
-<rect width="1440" height="1228" rx="16" fill="#FBFBFD"/>
+<rect width="1440" height="1256" rx="16" fill="#FBFBFD"/>
 <text x="32" y="44" font-size="20" font-weight="700" fill="#161A26">MonedaSegura: decision-service data model</text>
 <text x="32" y="66" font-size="13" fill="#79809A">Each box is a PostgreSQL table; each line is a relationship. Access uses RBAC: user → role → permission.</text>
 
@@ -108,7 +108,7 @@
 <text class="mono" x="798" y="490" dy="0.35em">created_at</text>
 </g>
 
-<g><rect class="card" x="992" y="304" width="176" height="348" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
+<g><rect class="card" x="992" y="304" width="176" height="376" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
 <path d="M992,336 H1168" stroke="#A9B4F2" stroke-width="1.5"/>
 <text class="nt mono" x="1080" y="325" text-anchor="middle" style="fill:#4453C9;font-size:14px">rule_version</text>
 <rect x="1002" y="341" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="1015" y="350" text-anchor="middle" dy="0.35em">PK</text>
@@ -126,6 +126,7 @@
 <text class="mono" x="1038" y="574" dy="0.35em">backtest_json</text>
 <text class="mono" x="1038" y="602" dy="0.35em">created_at</text>
 <text class="mono" x="1038" y="630" dy="0.35em">approved_at</text>
+<text class="mono" x="1038" y="658" dy="0.35em">rejection_reason</text>
 </g>
 
 <g><rect class="card" x="1232" y="304" width="176" height="180" rx="10" fill="#E3F6F3" stroke="#86D3CA"/>
@@ -141,85 +142,85 @@
 <text class="mono" x="1278" y="462" dy="0.35em">shadow</text>
 </g>
 
-<g><rect class="card" x="32" y="716" width="176" height="264" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
-<path d="M32,748 H208" stroke="#A9B4F2" stroke-width="1.5"/>
-<text class="nt mono" x="120" y="737" text-anchor="middle" style="fill:#4453C9;font-size:14px">customer</text>
-<rect x="42" y="753" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="55" y="762" text-anchor="middle" dy="0.35em">PK</text>
-<text class="mono" x="78" y="762" dy="0.35em">id</text>
-<text class="mono" x="78" y="790" dy="0.35em">full_name</text>
-<text class="mono" x="78" y="818" dy="0.35em">document_number</text>
-<text class="mono" x="78" y="846" dy="0.35em">country</text>
-<text class="mono" x="78" y="874" dy="0.35em">home_city</text>
-<text class="mono" x="78" y="902" dy="0.35em">home_latitude</text>
-<text class="mono" x="78" y="930" dy="0.35em">home_longitude</text>
-<text class="mono" x="78" y="958" dy="0.35em">created_at</text>
+<g><rect class="card" x="32" y="744" width="176" height="264" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
+<path d="M32,776 H208" stroke="#A9B4F2" stroke-width="1.5"/>
+<text class="nt mono" x="120" y="765" text-anchor="middle" style="fill:#4453C9;font-size:14px">customer</text>
+<rect x="42" y="781" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="55" y="790" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="78" y="790" dy="0.35em">id</text>
+<text class="mono" x="78" y="818" dy="0.35em">full_name</text>
+<text class="mono" x="78" y="846" dy="0.35em">document_number</text>
+<text class="mono" x="78" y="874" dy="0.35em">country</text>
+<text class="mono" x="78" y="902" dy="0.35em">home_city</text>
+<text class="mono" x="78" y="930" dy="0.35em">home_latitude</text>
+<text class="mono" x="78" y="958" dy="0.35em">home_longitude</text>
+<text class="mono" x="78" y="986" dy="0.35em">created_at</text>
 </g>
 
-<g><rect class="card" x="272" y="716" width="176" height="432" rx="10" fill="#E3F6F3" stroke="#86D3CA"/>
-<path d="M272,748 H448" stroke="#86D3CA" stroke-width="1.5"/>
-<text class="nt mono" x="360" y="737" text-anchor="middle" style="fill:#0F8478;font-size:14px">transaction</text>
-<rect x="282" y="753" width="26" height="18" rx="9" fill="#0F8478"/><text class="bd" x="295" y="762" text-anchor="middle" dy="0.35em">PK</text>
-<text class="mono" x="318" y="762" dy="0.35em">id</text>
-<rect x="282" y="781" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="790" text-anchor="middle" dy="0.35em">FK</text>
-<text class="mono" x="318" y="790" dy="0.35em">customer_id</text>
+<g><rect class="card" x="272" y="744" width="176" height="432" rx="10" fill="#E3F6F3" stroke="#86D3CA"/>
+<path d="M272,776 H448" stroke="#86D3CA" stroke-width="1.5"/>
+<text class="nt mono" x="360" y="765" text-anchor="middle" style="fill:#0F8478;font-size:14px">transaction</text>
+<rect x="282" y="781" width="26" height="18" rx="9" fill="#0F8478"/><text class="bd" x="295" y="790" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="318" y="790" dy="0.35em">id</text>
 <rect x="282" y="809" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="818" text-anchor="middle" dy="0.35em">FK</text>
-<text class="mono" x="318" y="818" dy="0.35em">device_id</text>
-<text class="mono" x="318" y="846" dy="0.35em">type</text>
-<text class="mono" x="318" y="874" dy="0.35em">category</text>
-<text class="mono" x="318" y="902" dy="0.35em">amount</text>
-<text class="mono" x="318" y="930" dy="0.35em">currency</text>
-<text class="mono" x="318" y="958" dy="0.35em">latitude</text>
-<text class="mono" x="318" y="986" dy="0.35em">longitude</text>
-<text class="mono" x="318" y="1014" dy="0.35em">counterparty</text>
-<text class="mono" x="318" y="1042" dy="0.35em">source</text>
-<text class="mono" x="318" y="1070" dy="0.35em">scenario</text>
-<text class="mono" x="318" y="1098" dy="0.35em">idempotency_key</text>
-<text class="mono" x="318" y="1126" dy="0.35em">occurred_at</text>
+<text class="mono" x="318" y="818" dy="0.35em">customer_id</text>
+<rect x="282" y="837" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="295" y="846" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="318" y="846" dy="0.35em">device_id</text>
+<text class="mono" x="318" y="874" dy="0.35em">type</text>
+<text class="mono" x="318" y="902" dy="0.35em">category</text>
+<text class="mono" x="318" y="930" dy="0.35em">amount</text>
+<text class="mono" x="318" y="958" dy="0.35em">currency</text>
+<text class="mono" x="318" y="986" dy="0.35em">latitude</text>
+<text class="mono" x="318" y="1014" dy="0.35em">longitude</text>
+<text class="mono" x="318" y="1042" dy="0.35em">counterparty</text>
+<text class="mono" x="318" y="1070" dy="0.35em">source</text>
+<text class="mono" x="318" y="1098" dy="0.35em">scenario</text>
+<text class="mono" x="318" y="1126" dy="0.35em">idempotency_key</text>
+<text class="mono" x="318" y="1154" dy="0.35em">occurred_at</text>
 </g>
 
-<g><rect class="card" x="512" y="716" width="176" height="320" rx="10" fill="#FFF3DC" stroke="#F0C572"/>
-<path d="M512,748 H688" stroke="#F0C572" stroke-width="1.5"/>
-<text class="nt mono" x="600" y="737" text-anchor="middle" style="fill:#A96C05;font-size:14px">decision</text>
-<rect x="522" y="753" width="26" height="18" rx="9" fill="#A96C05"/><text class="bd" x="535" y="762" text-anchor="middle" dy="0.35em">PK</text>
-<text class="mono" x="558" y="762" dy="0.35em">id</text>
-<rect x="522" y="781" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="535" y="790" text-anchor="middle" dy="0.35em">FK</text>
-<text class="mono" x="558" y="790" dy="0.35em">transaction_id</text>
+<g><rect class="card" x="512" y="744" width="176" height="320" rx="10" fill="#FFF3DC" stroke="#F0C572"/>
+<path d="M512,776 H688" stroke="#F0C572" stroke-width="1.5"/>
+<text class="nt mono" x="600" y="765" text-anchor="middle" style="fill:#A96C05;font-size:14px">decision</text>
+<rect x="522" y="781" width="26" height="18" rx="9" fill="#A96C05"/><text class="bd" x="535" y="790" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="558" y="790" dy="0.35em">id</text>
 <rect x="522" y="809" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="535" y="818" text-anchor="middle" dy="0.35em">FK</text>
-<text class="mono" x="558" y="818" dy="0.35em">model_version_id</text>
-<text class="mono" x="558" y="846" dy="0.35em">kind</text>
-<text class="mono" x="558" y="874" dy="0.35em">verdict</text>
-<text class="mono" x="558" y="902" dy="0.35em">score</text>
-<text class="mono" x="558" y="930" dy="0.35em">degraded</text>
-<text class="mono" x="558" y="958" dy="0.35em">features_json</text>
-<text class="mono" x="558" y="986" dy="0.35em">latency_ms</text>
-<text class="mono" x="558" y="1014" dy="0.35em">decided_at</text>
+<text class="mono" x="558" y="818" dy="0.35em">transaction_id</text>
+<rect x="522" y="837" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="535" y="846" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="558" y="846" dy="0.35em">model_version_id</text>
+<text class="mono" x="558" y="874" dy="0.35em">kind</text>
+<text class="mono" x="558" y="902" dy="0.35em">verdict</text>
+<text class="mono" x="558" y="930" dy="0.35em">score</text>
+<text class="mono" x="558" y="958" dy="0.35em">degraded</text>
+<text class="mono" x="558" y="986" dy="0.35em">features_json</text>
+<text class="mono" x="558" y="1014" dy="0.35em">latency_ms</text>
+<text class="mono" x="558" y="1042" dy="0.35em">decided_at</text>
 </g>
 
-<g><rect class="card" x="752" y="716" width="176" height="264" rx="10" fill="#F4EBFF" stroke="#C9A6EE"/>
-<path d="M752,748 H928" stroke="#C9A6EE" stroke-width="1.5"/>
-<text class="nt mono" x="840" y="737" text-anchor="middle" style="fill:#7439B8;font-size:14px">fraud_case</text>
-<rect x="762" y="753" width="26" height="18" rx="9" fill="#7439B8"/><text class="bd" x="775" y="762" text-anchor="middle" dy="0.35em">PK</text>
-<text class="mono" x="798" y="762" dy="0.35em">id</text>
-<rect x="762" y="781" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="775" y="790" text-anchor="middle" dy="0.35em">FK</text>
-<text class="mono" x="798" y="790" dy="0.35em">decision_id</text>
+<g><rect class="card" x="752" y="744" width="176" height="264" rx="10" fill="#F4EBFF" stroke="#C9A6EE"/>
+<path d="M752,776 H928" stroke="#C9A6EE" stroke-width="1.5"/>
+<text class="nt mono" x="840" y="765" text-anchor="middle" style="fill:#7439B8;font-size:14px">fraud_case</text>
+<rect x="762" y="781" width="26" height="18" rx="9" fill="#7439B8"/><text class="bd" x="775" y="790" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="798" y="790" dy="0.35em">id</text>
 <rect x="762" y="809" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="775" y="818" text-anchor="middle" dy="0.35em">FK</text>
-<text class="mono" x="798" y="818" dy="0.35em">assigned_to_id</text>
-<text class="mono" x="798" y="846" dy="0.35em">status</text>
-<text class="mono" x="798" y="874" dy="0.35em">label</text>
-<text class="mono" x="798" y="902" dy="0.35em">notes</text>
-<text class="mono" x="798" y="930" dy="0.35em">opened_at</text>
-<text class="mono" x="798" y="958" dy="0.35em">resolved_at</text>
+<text class="mono" x="798" y="818" dy="0.35em">decision_id</text>
+<rect x="762" y="837" width="26" height="18" rx="9" fill="#556074"/><text class="bd" x="775" y="846" text-anchor="middle" dy="0.35em">FK</text>
+<text class="mono" x="798" y="846" dy="0.35em">assigned_to_id</text>
+<text class="mono" x="798" y="874" dy="0.35em">status</text>
+<text class="mono" x="798" y="902" dy="0.35em">label</text>
+<text class="mono" x="798" y="930" dy="0.35em">notes</text>
+<text class="mono" x="798" y="958" dy="0.35em">opened_at</text>
+<text class="mono" x="798" y="986" dy="0.35em">resolved_at</text>
 </g>
 
-<g><rect class="card" x="992" y="716" width="176" height="180" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
-<path d="M992,748 H1168" stroke="#A9B4F2" stroke-width="1.5"/>
-<text class="nt mono" x="1080" y="737" text-anchor="middle" style="fill:#4453C9;font-size:14px">rule</text>
-<rect x="1002" y="753" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="1015" y="762" text-anchor="middle" dy="0.35em">PK</text>
-<text class="mono" x="1038" y="762" dy="0.35em">id</text>
-<text class="mono" x="1038" y="790" dy="0.35em">code</text>
-<text class="mono" x="1038" y="818" dy="0.35em">name</text>
-<text class="mono" x="1038" y="846" dy="0.35em">description</text>
-<text class="mono" x="1038" y="874" dy="0.35em">created_at</text>
+<g><rect class="card" x="992" y="744" width="176" height="180" rx="10" fill="#EEF1FF" stroke="#A9B4F2"/>
+<path d="M992,776 H1168" stroke="#A9B4F2" stroke-width="1.5"/>
+<text class="nt mono" x="1080" y="765" text-anchor="middle" style="fill:#4453C9;font-size:14px">rule</text>
+<rect x="1002" y="781" width="26" height="18" rx="9" fill="#4453C9"/><text class="bd" x="1015" y="790" text-anchor="middle" dy="0.35em">PK</text>
+<text class="mono" x="1038" y="790" dy="0.35em">id</text>
+<text class="mono" x="1038" y="818" dy="0.35em">code</text>
+<text class="mono" x="1038" y="846" dy="0.35em">name</text>
+<text class="mono" x="1038" y="874" dy="0.35em">description</text>
+<text class="mono" x="1038" y="902" dy="0.35em">created_at</text>
 </g>
 
 <path class="lk" d="M840,240 V304"/>
@@ -246,11 +247,11 @@
 <text class="ca" x="220" y="146" text-anchor="middle">1</text>
 <text class="ca" x="260" y="146" text-anchor="middle">N</text>
 
-<path class="lk" d="M120,540 V716"/>
-<path class="lk" d="M111,702 H129"/>
+<path class="lk" d="M120,540 V744"/>
+<path class="lk" d="M111,730 H129"/>
 <path class="lk" d="M120,564 L109,540 M120,564 L120,540 M120,564 L131,540"/>
 <text class="ca" x="138" y="559" text-anchor="middle">N</text>
-<text class="ca" x="138" y="710" text-anchor="middle">1</text>
+<text class="ca" x="138" y="738" text-anchor="middle">1</text>
 
 <path class="lk" d="M208,380 H272"/>
 <path class="lk" d="M258,371 V389"/>
@@ -258,41 +259,41 @@
 <text class="ca" x="260" y="362" text-anchor="middle">1</text>
 <text class="ca" x="220" y="362" text-anchor="middle">N</text>
 
-<path class="lk" d="M208,792 H272"/>
-<path class="lk" d="M222,783 V801"/>
-<path class="lk" d="M248,792 L272,781 M248,792 L272,792 M248,792 L272,803"/>
-<text class="ca" x="220" y="774" text-anchor="middle">1</text>
-<text class="ca" x="260" y="774" text-anchor="middle">N</text>
+<path class="lk" d="M208,820 H272"/>
+<path class="lk" d="M222,811 V829"/>
+<path class="lk" d="M248,820 L272,809 M248,820 L272,820 M248,820 L272,831"/>
+<text class="ca" x="220" y="802" text-anchor="middle">1</text>
+<text class="ca" x="260" y="802" text-anchor="middle">N</text>
 
-<path class="lk" d="M360,456 V716"/>
+<path class="lk" d="M360,456 V744"/>
 <path class="lk" d="M351,470 H369"/>
-<path class="lk" d="M360,692 L349,716 M360,692 L360,716 M360,692 L371,716"/>
-<text class="ca" x="378" y="475" text-anchor="middle">1</text>
-<text class="ca" x="378" y="710" text-anchor="middle">N</text>
+<path class="lk" d="M360,720 L349,744 M360,720 L360,744 M360,720 L371,744"/>
+<text class="ca" x="386" y="475" text-anchor="middle">0..1</text>
+<text class="ca" x="378" y="738" text-anchor="middle">N</text>
 
-<path class="lk" d="M448,792 H512"/>
-<path class="lk" d="M462,783 V801"/>
-<path class="lk" d="M488,792 L512,781 M488,792 L512,792 M488,792 L512,803"/>
-<text class="ca" x="460" y="774" text-anchor="middle">1</text>
-<text class="ca" x="500" y="774" text-anchor="middle">N</text>
+<path class="lk" d="M448,820 H512"/>
+<path class="lk" d="M462,811 V829"/>
+<path class="lk" d="M488,820 L512,809 M488,820 L512,820 M488,820 L512,831"/>
+<text class="ca" x="460" y="802" text-anchor="middle">1</text>
+<text class="ca" x="500" y="802" text-anchor="middle">N</text>
 
-<path class="lk" d="M600,624 V716"/>
+<path class="lk" d="M600,624 V744"/>
 <path class="lk" d="M591,638 H609"/>
-<path class="lk" d="M600,692 L589,716 M600,692 L600,716 M600,692 L611,716"/>
+<path class="lk" d="M600,720 L589,744 M600,720 L600,744 M600,720 L611,744"/>
 <text class="ca" x="626" y="643" text-anchor="middle">0..1</text>
-<text class="ca" x="618" y="710" text-anchor="middle">N</text>
+<text class="ca" x="618" y="738" text-anchor="middle">N</text>
 
-<path class="lk" d="M600,1036 V1148 H1432 V380 H1408"/>
-<path class="lk" d="M591,1050 H609"/>
+<path class="lk" d="M600,1064 V1176 H1432 V380 H1408"/>
+<path class="lk" d="M591,1078 H609"/>
 <path class="lk" d="M1432,380 L1408,369 M1432,380 L1408,380 M1432,380 L1408,391"/>
-<text class="ca" x="618" y="1055" text-anchor="middle">1</text>
+<text class="ca" x="618" y="1083" text-anchor="middle">1</text>
 <text class="ca" x="1420" y="362" text-anchor="middle">N</text>
 
-<path class="lk" d="M1080,652 V716"/>
-<path class="lk" d="M1071,702 H1089"/>
-<path class="lk" d="M1080,676 L1069,652 M1080,676 L1080,652 M1080,676 L1091,652"/>
-<text class="ca" x="1098" y="671" text-anchor="middle">N</text>
-<text class="ca" x="1098" y="710" text-anchor="middle">1</text>
+<path class="lk" d="M1080,680 V744"/>
+<path class="lk" d="M1071,730 H1089"/>
+<path class="lk" d="M1080,704 L1069,680 M1080,704 L1080,680 M1080,704 L1091,680"/>
+<text class="ca" x="1098" y="699" text-anchor="middle">N</text>
+<text class="ca" x="1098" y="738" text-anchor="middle">1</text>
 
 <path class="lk" d="M1168,380 H1232"/>
 <path class="lk" d="M1182,371 V389"/>
@@ -300,17 +301,17 @@
 <text class="ca" x="1180" y="362" text-anchor="middle">1</text>
 <text class="ca" x="1220" y="362" text-anchor="middle">N</text>
 
-<path class="lk" d="M688,792 H752"/>
-<path class="lk" d="M702,783 V801"/>
-<path class="lk" d="M738,783 V801"/>
-<text class="ca" x="700" y="774" text-anchor="middle">1</text>
-<text class="ca" x="740" y="774" text-anchor="middle">0..1</text>
+<path class="lk" d="M688,820 H752"/>
+<path class="lk" d="M702,811 V829"/>
+<path class="lk" d="M738,811 V829"/>
+<text class="ca" x="700" y="802" text-anchor="middle">1</text>
+<text class="ca" x="740" y="802" text-anchor="middle">0..1</text>
 
-<path class="lk" d="M840,512 V716"/>
+<path class="lk" d="M840,512 V744"/>
 <path class="lk" d="M831,526 H849"/>
-<path class="lk" d="M840,692 L829,716 M840,692 L840,716 M840,692 L851,716"/>
+<path class="lk" d="M840,720 L829,744 M840,720 L840,744 M840,720 L851,744"/>
 <text class="ca" x="858" y="531" text-anchor="middle">1</text>
-<text class="ca" x="858" y="710" text-anchor="middle">N</text>
+<text class="ca" x="858" y="738" text-anchor="middle">N</text>
 
 <path class="lk" d="M928,380 H992"/>
 <path class="lk" d="M942,371 V389"/>
@@ -324,6 +325,6 @@
 <text class="ca" x="740" y="362" text-anchor="middle">0..1</text>
 <text class="ca" x="700" y="362" text-anchor="middle">N</text>
 
-<text x="32" y="1186" font-size="12.5" fill="#79809A">Read from 1 to N. 0..1 means optional: a degraded decision has no model, only REVIEW/BLOCK open a case, and scheduled training has no user.</text>
-<text x="32" y="1206" font-size="12.5" fill="#79809A">The line along the bottom and right edges links decision to decision_rule_hit (the relationships form an odd cycle, so one line cannot join neighbors).</text>
+<text x="32" y="1214" font-size="12.5" fill="#79809A">Read from 1 to N. 0..1 means optional: a degraded decision has no model, only REVIEW/BLOCK open a case, seed transactions have no device, and scheduled training has no user.</text>
+<text x="32" y="1234" font-size="12.5" fill="#79809A">The line along the bottom and right edges links decision to decision_rule_hit (the relationships form an odd cycle, so one line cannot join neighbors).</text>
 </svg>
