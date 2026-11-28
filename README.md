@@ -81,8 +81,8 @@ The compose file is the integration contract between repos:
 
 | Repo | Must provide |
 |---|---|
-| `monedasegura-decision-service` | A `Dockerfile` at the repo root; the app listens on `8080` with base path `/api/v1` (`docs/api/decision-api.yaml`); reads the `SPRING_*`, `SCORING_SERVICE_*` and `JWT_SECRET` variables; owns the database schema (migrations). |
-| `monedasegura-scoring-service` | A `Dockerfile` at the repo root; by default serves the API on `8000` (`docs/api/scoring-api.yaml`); the command `seed` runs the seed job (`docs/data.md`) using `DATABASE_URL` and the `SEED_*` / `USD_TO_COP` variables; stores model files in the S3 bucket with `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY` and `S3_SECRET_KEY` (any S3 client, e.g. `boto3`); the bucket is created by `seaweedfs-init`, not by the service. |
+| `monedasegura-decision-service` | A `Dockerfile` at the repo root; the app listens on `8080` with base path `/api/v1` (`docs/api/decision-api.yaml`); reads the `SPRING_*`, `SCORING_SERVICE_*`, `JWT_SECRET` and `DEMO_USERS_PASSWORD` variables; owns the database schema (migrations). |
+| `monedasegura-scoring-service` | A `Dockerfile` at the repo root; by default serves the API on `8000` (`docs/api/scoring-api.yaml`); the command `seed` runs the seed job (`docs/data.md`) using `DATABASE_URL` and the `SEED_*` / `USD_TO_COP` variables, and `KAGGLE_USERNAME` / `KAGGLE_KEY` to download the dataset; stores model files in the S3 bucket with `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY` and `S3_SECRET_KEY` (any S3 client, e.g. `boto3`); the bucket is created by `seaweedfs-init`, not by the service. |
 | `monedasegura-app` | A `Dockerfile` at the repo root that builds Flutter web and serves it on port `80`; reads `API_BASE_URL`. |
 
 ## Deployment

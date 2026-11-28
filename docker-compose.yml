@@ -126,6 +126,8 @@ services:
       SCORING_SERVICE_URL: http://scoring-service:8000
       SCORING_SERVICE_TOKEN: ${SCORING_SERVICE_TOKEN}
       JWT_SECRET: ${JWT_SECRET}
+      # Demo users (one per role) are created at startup only when this is set.
+      DEMO_USERS_PASSWORD: ${DEMO_USERS_PASSWORD:-}
       TZ: America/Bogota
     ports:
       - "${DECISION_SERVICE_PORT:-8080}:8080"
@@ -177,6 +179,9 @@ services:
       SEED_MONTHS: ${SEED_MONTHS:-6}
       SEED_RANDOM_SEED: ${SEED_RANDOM_SEED:-42}
       USD_TO_COP: ${USD_TO_COP:-4000}
+      # Kaggle API credentials to download Sparkov; not needed when the CSVs are already in /data.
+      KAGGLE_USERNAME: ${KAGGLE_USERNAME:-}
+      KAGGLE_KEY: ${KAGGLE_KEY:-}
     volumes:
       - seed-cache:/data
     depends_on:
