@@ -59,7 +59,7 @@ Any new skill used in this project is added to `.agents/skills/` so it stays ver
 ### This repo (monedasegura-infra)
 
 - **Managing the other repos.** Two extra commands run only here:
-  - `/factory install <app|decision-service|scoring-service>`: installs this factory in that sibling repo through a PR (`factory/bin/install`), using its profile in `factory/profiles/<repo>/` (its checks, its notes for `AGENTS.md` and any extra files). Only repos with a profile can be installed; today that is `monedasegura-app`.
+  - `/factory install <app|decision-service|scoring-service>`: installs this factory in that sibling repo through a PR (`factory/bin/install`), using its profile in `factory/profiles/<repo>/` (its checks, its notes for `AGENTS.md` and any extra files). Only repos with a profile can be installed: `monedasegura-app`, `monedasegura-decision-service` and `monedasegura-scoring-service` have one.
   - `/factory status`: open issues and PRs across the four repos, per person.
 - **Changing the factory.** This repo holds the master copy: edit it here, run `factory/bin/sync-agents` after changing `.claude/agents/`, and roll it out with `factory/bin/install <repo> --update`.
 - **Checks.** `factory/checks.sh` runs the CI steps except the Docker smoke test, which stays in CI.
