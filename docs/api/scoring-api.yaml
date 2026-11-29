@@ -176,7 +176,8 @@ paths:
         '422':
           description: |
             The file cannot be served: its SHA-256 does not match, it is not a valid LightGBM
-            model, it was trained on a different feature vector than `docs/features.md`, or it
+            model, it was trained on a different feature vector than `docs/features.md` (other
+            feature names, or categorical features whose values are in another order), or it
             fails a warm-up prediction. The previous model keeps serving.
           content:
             application/problem+json:
