@@ -162,6 +162,11 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ActiveModel' }
+        '400':
+          description: Invalid request body, or an `artifactUri` that is not an `s3://<bucket>/<key>` URI; the previous model keeps serving.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404':
           description: No file at `artifactUri`; the previous model keeps serving.
@@ -169,7 +174,11 @@ paths:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
         '422':
-          description: The file's SHA-256 does not match; the previous model keeps serving.
+          description: |
+            The file cannot be served: its SHA-256 does not match, it is not a valid LightGBM
+            model, it was trained on a different feature vector than `docs/features.md` (other
+            feature names, or categorical features whose values are in another order), or it
+            fails a warm-up prediction. The previous model keeps serving.
           content:
             application/problem+json:
               schema: { $ref: '#/components/schemas/Problem' }
