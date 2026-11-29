@@ -1,0 +1,4 @@
+# Keep LF in shell scripts so they run on Linux and in containers even when
+# the repo is cloned with Windows Git (core.autocrlf=true).
+*.sh text eol=lf
+factory/bin/* text eol=lf
