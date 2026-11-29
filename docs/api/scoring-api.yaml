@@ -153,7 +153,7 @@ paths:
               type: object
               required: [version, artifactUri, sha256]
               properties:
-                version: { type: string, example: v4 }
+                version: { type: string, pattern: '^[A-Za-z0-9._-]{1,20}$', example: v4, description: 'Same rule as `model_version.version` (varchar(20)).' }
                 artifactUri: { type: string, example: 's3://models/v4/model.txt', description: 'From `model_version.artifact_uri`.' }
                 sha256: { type: string, pattern: '^[0-9a-f]{64}$', description: 'From `model_version.artifact_sha256`.' }
       responses:
@@ -286,7 +286,7 @@ components:
       type: object
       required: [version, trigger, rows]
       properties:
-        version: { type: string, example: v4, description: Version name assigned by the decision-service registry. }
+        version: { type: string, pattern: '^[A-Za-z0-9._-]{1,20}$', example: v4, description: 'Version name assigned by the decision-service registry; it becomes the `{version}/` prefix in the `models` bucket, so it is limited to letters, digits, `.`, `_` and `-` (1 to 20, the size of `model_version.version`).' }
         trigger: { type: string, enum: [SCHEDULED, MANUAL] }
         rows:
           type: array
