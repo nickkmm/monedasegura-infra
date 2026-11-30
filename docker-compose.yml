@@ -161,7 +161,8 @@ services:
     # Flutter web build served by a static web server inside the image.
     build: ../monedasegura-app
     environment:
-      API_BASE_URL: http://localhost:${DECISION_SERVICE_PORT:-8080}/api/v1
+      # Same origin: the app's nginx proxies /api/v1 to decision-service (no CORS).
+      API_BASE_URL: /api/v1
     ports:
       - "${APP_PORT:-3000}:80"
     depends_on:
